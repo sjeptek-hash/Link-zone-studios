@@ -1,56 +1,210 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="google-site-verification" content="8Ou8yZWOec4dMD3COdJDAw5hecj0SI7Q05Wb-KrfNx0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nairobi AI Studio</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial;
-      background: #10152b;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 25px;
-      background: #20294c;
-    }
-    h1 { color: #65c7ff; }
-    main { padding: 35px 15px; }
-    button {
-      background: #1689e8;
-      color: white;
-      border: 0;
-      padding: 14px 25px;
-      border-radius: 9px;
-      font-size: 16px;
-    }
-    footer {
-      padding: 20px;
-      color: #aaa;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Nairobi AI Studio</h1>
-    <p>Your creative AI platform</p>
-  </header>
-<body>
-  <h1>follow us in youtube @</h1> 
-  <h2>https://www.youtube.com/@levis-x7gp</h2>
-  <main>
-    <h2>Welcome to Nairobi AI Studio</h2>
-    <p>Create stories, characters and amazing ideas with AI.</p>
-    <button onclick="alert('Welcome to Nairobi AI Studio!')">
-      Get Started
-    </button>
-  </main>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <footer>
-    © 2026 link 🔗 zone AI Studio
-  </footer>
+<title>Nairobi AI Studio | Create Without Limits</title>
+<meta name="description" content="Welcome to Nairobi AI Studio. Explore AI creativity, stories, images and video tools.">
+
+<!-- Keep your existing Google verification meta tag here -->
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d1d;
+  color: white;
+  line-height: 1.6;
+}
+
+header {
+  padding: 18px;
+  background: #111a35;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #65c7ff;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(135deg,#101d43,#362078,#087ba9);
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #d2dcf5;
+  margin-bottom: 25px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 14px 23px;
+  background: #1689e8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+section {
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.card {
+  background: #141f3d;
+  border: 1px solid #263c68;
+  border-radius: 15px;
+  padding: 28px 18px;
+}
+
+.card h3 {
+  color: #65c7ff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #c5cde0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #111a35;
+  color: #aab6d1;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #65c7ff;
+  outline-offset: 4px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NAIROBI AI STUDIO</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#studio">Studio</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>Create Without Limits</h1>
+  <p>
+    Your creative AI platform for stories,
+    characters, images and videos.
+  </p>
+  <button onclick="exploreStudio()">
+    Explore Studio
+  </button>
+</section>
+
+<section id="studio">
+  <h2>Explore Our AI Studio</h2>
+  <p>Discover our creative tools.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>AI Chat</h3>
+      <p>Ask questions and explore ideas with an AI assistant.</p>
+    </div>
+
+    <div class="card">
+      <h3>AI Image Studio</h3>
+      <p>Explore creative image generation.</p>
+    </div>
+
+    <div class="card">
+      <h3>AI Video Studio</h3>
+      <p>Plan and create amazing video projects.</p>
+    </div>
+
+    <div class="card">
+      <h3>Story Engine</h3>
+      <p>Develop stories and characters for animation.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Nairobi AI Studio</h2>
+  <p>
+    Built to empower creativity, imagination
+    and digital innovation.
+  </p>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Nairobi AI Studio</p>
+  <p>Created in Kenya.</p>
+</footer>
+
+<script>
+function exploreStudio() {
+  document.getElementById("studio")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
 </body>
 </html>
