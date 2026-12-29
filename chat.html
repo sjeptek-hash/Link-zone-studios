@@ -117,9 +117,13 @@ async function sendMessage() {
 
         const data = await response.json();
 
-        reply.textContent =
-            data.reply || data.response || data.text ||
-            "The server returned no answer.";
+        if (data.error) {
+    reply.textContent = "AI Server Error: " + data.error;
+} else {
+    reply.textContent =
+        data.reply || data.response || data.text ||
+        "No answer returned by AI.";
+        }
 
     } catch (error) {
         reply.textContent =
