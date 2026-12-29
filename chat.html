@@ -75,29 +75,61 @@ button {
 </div>
 
 <script>
-function sendMessage() {
- const input = document.getElementById("prompt");
- const text = input.value.trim();
 
- if (!text) return;
+const API_URL = "https://script.google.com/macros/s/AKfycbzH2IFPw3JsGSbnb1T2oQOeO7Y1Ki4kpbba9bU8v_RCrhNunANKSsmfQ8KNXZ7O3OiD-A/exec";
 
- const messages = document.getElementById("messages");
+async function sendMessage() {
+    const input = document.getElementById("prompt");
+    const text = input.value.trim();
 
- const user = document.createElement("div");
- user.className = "message user";
- user.textContent = text;
- messages.appendChild(user);
+    if (!text) return;
 
- input.value = "";
+    const messages = document.getElementById("messages");
 
- const reply = document.createElement("div");
- reply.className = "message ai";
- reply.textContent =
- "Your message has been received. AI server connection is the next step.";
+    const user = document.createElement("div");
+    user.className = "message user";
+    user.textContent = text;
+    messages.appendChild(user);
 
- messages.appendChild(reply);
- messages.scrollTop = messages.scrollHeight;
+    input.value = "";
+
+    const reply = document.createElement("div");
+    reply.className = "message ai";
+    reply.textContent = "Nairobi AI is thinking...";
+    messages.appendChild(reply);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+                message: text
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        reply.textContent =
+            data.reply || data.response || data.text ||
+            "The server returned no answer.";
+
+    } catch (error) {
+        reply.textContent =
+            "Connection error. Check your AI server.";
+        console.error(error);
+    }
+
+    messages.scrollTop = messages.scrollHeight;
 }
+
 </script>
 
 </body>
