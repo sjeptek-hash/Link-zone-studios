@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nairobi AI Studio - Chat</title>
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d1d;
+ color:white;
+}
+header {
+ background:#111a35;
+ padding:18px;
+ color:#65c7ff;
+ font-weight:bold;
+}
+#messages {
+ height:70vh;
+ overflow-y:auto;
+ padding:15px;
+}
+.message {
+ padding:12px;
+ margin:10px 0;
+ border-radius:12px;
+ max-width:85%;
+ white-space:pre-wrap;
+}
+.user {background:#176fc1;margin-left:auto}
+.ai {background:#192847;margin-right:auto}
+.controls {
+ position:fixed;
+ bottom:0;
+ width:100%;
+ display:flex;
+ padding:12px;
+ background:#111a35;
+ gap:8px;
+}
+input {
+ flex:1;
+ min-width:0;
+ padding:13px;
+ border-radius:9px;
+ border:0;
+}
+button {
+ background:#1689e8;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:12px;
+}
+</style>
+</head>
+<body>
+
+<header>NAIROBI AI STUDIO | AI CHAT</header>
+
+<div id="messages">
+ <div class="message ai">
+ Hello! Welcome to Nairobi AI Studio.
+ How can I help you today?
+ </div>
+</div>
+
+<div class="controls">
+ <input id="prompt" placeholder="Ask Nairobi AI...">
+ <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+ const input = document.getElementById("prompt");
+ const text = input.value.trim();
+
+ if (!text) return;
+
+ const messages = document.getElementById("messages");
+
+ const user = document.createElement("div");
+ user.className = "message user";
+ user.textContent = text;
+ messages.appendChild(user);
+
+ input.value = "";
+
+ const reply = document.createElement("div");
+ reply.className = "message ai";
+ reply.textContent =
+ "Your message has been received. AI server connection is the next step.";
+
+ messages.appendChild(reply);
+ messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
