@@ -210,5 +210,127 @@ document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
 
+<section id="video-generator">
+  <h2>Nairobi AI Studio</h2>
+  <h3>AI Video Generator</h3>
+
+  <textarea id="videoPrompt"
+    placeholder="Describe the video you want to create..."></textarea>
+
+  <select id="videoStyle">
+    <option value="realistic">Realistic</option>
+    <option value="3d-cartoon">3D Cartoon</option>
+    <option value="anime">Anime</option>
+    <option value="cinematic">Cinematic</option>
+  </select>
+
+  <button onclick="generateVideo()">
+    Generate Video
+  </button>
+
+  <p id="videoStatus"></p>
+  <video id="videoPreview" controls
+    style="width:100%;max-width:600px;display:none">
+  </video>
+</section>
+
+<style>
+#video-generator {
+  padding: 20px;
+  text-align: center;
+  background: #111827;
+  color: white;
+  border-radius: 15px;
+}
+#videoPrompt {
+  width: 95%;
+  min-height: 100px;
+  margin: 12px 0;
+}
+#videoStyle, #video-generator button {
+  padding: 12px;
+  margin: 8px;
+}
+</style>
+
+<script>
+async function generateVideo() {
+  const prompt =
+    document.getElementById("videoPrompt").value.trim();
+  const style =
+    document.getElementById("videoStyle").value;
+  const status =
+    document.getElementById("videoStatus");
+
+  if (!prompt) {
+    status.textContent = "Enter a video description first.";
+    return;
+  }
+
+  status.textContent = "Video generation service not connected yet.";
+}
+</script>
+
+<section id="video-generator">
+  <h2>Nairobi AI Studio</h2>
+  <h3>AI Video Generator</h3>
+
+  <textarea id="videoPrompt"
+    placeholder="Describe the video you want to create..."></textarea>
+
+  <select id="videoStyle">
+    <option value="realistic">Realistic</option>
+    <option value="3d-cartoon">3D Cartoon</option>
+    <option value="anime">Anime</option>
+    <option value="cinematic">Cinematic</option>
+  </select>
+
+  <button onclick="generateVideo()">
+    Generate Video
+  </button>
+
+  <p id="videoStatus"></p>
+  <video id="videoPreview" controls
+    style="width:100%;max-width:600px;display:none">
+  </video>
+</section>
+
+<style>
+#video-generator {
+  padding: 20px;
+  text-align: center;
+  background: #111827;
+  color: white;
+  border-radius: 15px;
+}
+#videoPrompt {
+  width: 95%;
+  min-height: 100px;
+  margin: 12px 0;
+}
+#videoStyle, #video-generator button {
+  padding: 12px;
+  margin: 8px;
+}
+</style>
+
+<script>
+async function generateVideo() {
+  const prompt =
+    document.getElementById("videoPrompt").value.trim();
+  const style =
+    document.getElementById("videoStyle").value;
+  const status =
+    document.getElementById("videoStatus");
+
+  if (!prompt) {
+    status.textContent = "Enter a video description first.";
+    return;
+  }
+
+  status.textContent = "Video generation service not connected yet.";
+}
+</script>
+
 </body>
 </html>
